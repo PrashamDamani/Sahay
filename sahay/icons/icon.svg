@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Sahay</title>
+  <rect width="64" height="64" rx="19" fill="#1d5c52"/>
+  <path d="M14 39c0-11.2 7.6-19.5 18-19.5 6.9 0 12.3 3.7 15.2 9.4" fill="none" stroke="#fffefa" stroke-linecap="round" stroke-width="5.2"/>
+  <path d="M16.7 45c4.4-5.1 10.5-8 17.4-8h10.2" fill="none" stroke="#e6b16d" stroke-linecap="round" stroke-width="5.2"/>
+  <circle cx="47.5" cy="37" r="4.2" fill="#e6b16d"/>
+</svg>
