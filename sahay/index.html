@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahay — सहाय | Citizen service, made steadier</title>
+<meta name="description" content="Sahay is an offline-first portfolio prototype exploring resilient citizen-service workflows: a local waiting room, saved demo forms, grievance tracking and accessible interface options.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1d5c52">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sahay — Citizen service, made steadier">
+<meta property="og:description" content="An offline-first prototype for more resilient public-service workflows.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">
+      <img class="brand-mark" src="icons/icon.svg" alt="" width="42" height="42">
+      <div class="brand-text">
+        <p class="brand-name">Sahay <span class="brand-devanagari">सहाय</span></p>
+        <p class="brand-sub" data-t="tagline">Public-service workflows, made steadier.</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="scope-toggle" role="group" aria-label="Citizen scope">
+        <button type="button" class="scope-btn is-active" data-scope="local" data-t="scope_local">India</button>
+        <button type="button" class="scope-btn" data-scope="global" data-t="scope_global">NRI / Global</button>
+      </div>
+
+      <label class="visually-hidden" for="lang-select" data-t="language">Language</label>
+      <select id="lang-select" class="lang-select" aria-label="Language"></select>
+
+      <button id="theme-toggle" type="button" class="pill-btn" aria-pressed="false">
+        <span class="control-icon" aria-hidden="true">◐</span><span id="theme-label">Light</span>
+      </button>
+
+      <button id="lite-toggle" type="button" class="pill-btn" aria-pressed="false">
+        <span class="control-icon" aria-hidden="true">↘</span><span id="lite-label" data-t="lite_off">Lite mode: off</span>
+      </button>
+
+      <button id="notif-bell" type="button" class="icon-btn" aria-label="Notifications">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        <span id="notif-count" class="badge" hidden>0</span>
+      </button>
+
+      <button id="org-btn" type="button" class="pill-btn accent"><span aria-hidden="true">▦</span> <span data-t="nav_orgs">Organizations</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker" data-t="hero_kicker">A small prototype for a big public-service problem</p>
+      <h1 data-t="hero_title">Important services should stay usable on the busiest day.</h1>
+      <p class="hero-body" data-t="hero_body">Sahay explores calmer queues, safer drafts and clearer follow-ups — with a lightweight interface that keeps working offline.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-open-tab="panel-queue">Explore the waiting room <span aria-hidden="true">→</span></button>
+        <span class="hero-note"><span class="status-dot"></span> Local prototype · no government connection</span>
+      </div>
+    </div>
+    <aside class="hero-aside card" aria-label="Local queue status">
+      <div class="hero-aside-head"><span class="eyebrow">Right now</span><span class="live-label"><span class="live-dot" aria-hidden="true"></span> DEMO LIVE</span></div>
+      <p class="hero-number mono" id="hero-queue-number">0</p>
+      <p class="hero-aside-label">people waiting in this browser demo</p>
+      <div class="hero-aside-rule"></div>
+      <p class="hero-aside-foot" id="hero-live-text">Queue is clear. Try joining to see how it works.</p>
+    </aside>
+  </section>
+
+  <section class="feature-strip" aria-label="What Sahay explores">
+    <article class="feature-item"><span class="feature-index">01</span><div><h2>Keep your place</h2><p>A simple waiting-room model with a live position and estimated wait.</p></div></article>
+    <article class="feature-item"><span class="feature-index">02</span><div><h2>Keep your work</h2><p>Form drafts save locally as you type, so a refresh does not wipe the demo.</p></div></article>
+    <article class="feature-item"><span class="feature-index">03</span><div><h2>Know what happens next</h2><p>Track illustrative grievance stages and keep updates in one inbox.</p></div></article>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Sahay sections">
+    <button class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-queue" id="tab-queue" data-panel="panel-queue" data-t="nav_queue">Waiting Room</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-file" id="tab-file" data-panel="panel-file" data-t="nav_file">Demo form</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-grievance" id="tab-grievance" data-panel="panel-grievance" data-t="nav_grievance">Grievance demo</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-dashboard" id="tab-dashboard" data-panel="panel-dashboard" data-t="nav_dashboard">Activity dashboard</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-orgs" id="tab-orgs" data-panel="panel-orgs" data-t="nav_orgs">Organizations</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-notify" id="tab-notify" data-panel="panel-notify" data-t="nav_notify">Notifications</button>
+  </nav>
+
+  <div class="panels">
+
+    <!-- WAITING ROOM -->
+    <section id="panel-queue" class="panel grid-5" role="tabpanel" aria-labelledby="tab-queue">
+      <div class="card col-3 pad-lg">
+        <p class="eyebrow" data-t="position">Your position</p>
+        <div id="queue-not-joined">
+          <p class="muted">Join this local demo queue to see your position, estimated wait and release status.</p>
+          <button id="join-queue-btn" class="btn btn-primary" data-t="join_queue">Join the queue <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="queue-through" hidden>
+          <p class="big-title mint" data-t="youre_through">You’re through</p>
+          <p class="muted mt-3">Your demo turn has arrived. In a connected service, this is where the next step would open.</p>
+          <button id="join-another-btn" class="btn btn-outline mt-4" type="button">Join another demo queue</button>
+        </div>
+        <div id="queue-waiting" hidden>
+          <p class="mono huge amber" id="queue-position-num">#0</p>
+          <p class="muted" id="queue-eta-text">people ahead of you · est. wait ~0s</p>
+          <div class="progress-track"><div class="progress-fill" id="queue-progress"></div></div>
+        </div>
+      </div>
+
+      <div class="card col-2 pad-lg flex-col gap-6">
+        <div>
+          <p class="eyebrow" data-t="server_health">Demo capacity indicator</p>
+          <div class="health-row">
+            <span class="pulse-dot" id="health-dot"></span>
+            <span class="health-label" id="health-label" data-t="healthy">Healthy</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="health-bar"></div></div>
+          <p class="mono small muted mt-2" id="health-detail"></p>
+        </div>
+        <div class="btn-row">
+          <button id="rush-btn" class="btn btn-outline" data-t="simulate_rush">Simulate a rush</button>
+          <button id="reset-queue-btn" class="btn btn-ghost" data-t="reset_demo">Reset queue</button>
+        </div>
+        <p class="tiny muted">Open this page in a second tab or window — the queue updates between tabs in this browser profile.</p>
+      </div>
+    </section>
+
+    <!-- FILE A RETURN -->
+    <section id="panel-file" class="panel" role="tabpanel" aria-labelledby="tab-file" hidden>
+      <div id="filing-submitted-view" class="card pad-lg max-w-md" hidden>
+        <p class="eyebrow mint" data-t="filed_success">Saved in this demo</p>
+        <p class="big-title" data-t="ack_received">Local record created</p>
+        <p class="muted mt-3" data-t="ref_keep">Demo reference ID. This is not a government acknowledgement.</p>
+        <p class="mono huge amber" id="filing-ref"></p>
+        <button id="file-another-btn" class="btn btn-outline mt-4" data-t="file_another">File another</button>
+      </div>
+
+      <div id="filing-form-view" class="grid-3">
+        <form id="filing-form" class="card col-2 pad-lg flex-col gap-5">
+          <div class="row-between">
+            <div><p class="section-title">Income tax details</p><p class="form-intro">A sample form to demonstrate autosave and local acknowledgements. It does not submit a tax return.</p></div>
+            <span class="mono small muted" id="save-state"></span>
+          </div>
+
+          <div class="field">
+            <label for="f-name" data-t="full_name">Full name</label>
+            <div class="input-with-btn">
+              <input id="f-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Enter your full name">
+              <button type="button" id="voice-fill-btn" class="icon-btn" title="Speak your name" data-t-title="speak_to_fill" aria-label="Voice input">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-pan" data-t="pan">PAN</label>
+            <input id="f-pan" name="pan" type="text" placeholder="ABCDE1234F" required pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]" maxlength="10" minlength="10" autocapitalize="characters" autocomplete="off" aria-describedby="pan-help"><p class="field-help" id="pan-help">Use a fictional PAN for this demo. Example format: ABCDE1234F.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-year" data-t="assessment_year">Assessment year</label>
+            <select id="f-year" name="year">
+              <option value="2026-27">2026–27</option>
+              <option value="2025-26">2025–26</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-income" data-t="gross_income">Gross annual income (₹)</label>
+            <input id="f-income" name="income" type="number" min="0" max="100000000000" step="1" required inputmode="numeric" placeholder="e.g. 850000">
+          </div>
+
+          <div class="field">
+            <label for="f-deductions" data-t="deductions">Deductions claimed — 80C (₹)</label>
+            <input id="f-deductions" name="deductions" type="number" min="0" max="100000000000" step="1" inputmode="numeric" placeholder="e.g. 150000">
+          </div>
+
+          <button type="submit" class="btn btn-primary w-fit" data-t="submit_return">Save demo record <span aria-hidden="true">→</span></button>
+        </form>
+
+        <aside class="card col-1 pad-lg small muted">
+          <div class="flex-row gap-2 mb-3">
+            <button type="button" id="read-aloud-btn" class="btn btn-ghost small-btn" data-t="read_aloud"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path d="M17 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg> Read this aloud</button>
+          </div>
+          <p class="section-title-sm">Your draft, in this browser</p>
+          <p>Changes are saved to local storage after a short pause. Reopen this browser profile to continue from the same draft.</p>
+          <div class="privacy-note"><strong>Privacy note</strong><span>Do not enter real PANs, financial details or other sensitive information. This is a portfolio demo, not a secure filing service.</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GRIEVANCE TRACKER -->
+    <section id="panel-grievance" class="panel grid-5" role="tabpanel" aria-labelledby="tab-grievance" hidden>
+      <form id="grievance-form" class="card col-2 pad-lg flex-col gap-4">
+        <div><p class="section-title" data-t="raise_grievance">Raise a grievance</p><p class="form-intro">Describe an issue and see how a suggested route and sample status timeline might work.</p></div>
+        <div class="field">
+          <label for="g-category" data-t="what_wrong">What went wrong</label>
+          <select id="g-category"></select>
+          <p class="tiny muted mt-1" id="g-routes-to"></p><p class="field-help">This mapping is illustrative. No department receives this report.</p>
+        </div>
+        <div class="field">
+          <label for="g-desc" data-t="describe">Describe it briefly</label>
+          <textarea id="g-desc" rows="4" required minlength="10" maxlength="1000" placeholder="Tell us what happened…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-fit" data-t="submit_grievance">Submit grievance</button>
+      </form>
+
+      <div class="col-3 flex-col gap-3" id="grievance-list" aria-live="polite"></div>
+    </section>
+
+    <!-- LIVE DASHBOARD -->
+    <section id="panel-dashboard" class="panel" role="tabpanel" aria-labelledby="tab-dashboard" hidden>
+      <div class="dashboard-intro"><div><p class="section-title">Activity overview</p><p class="form-intro">Counts from this browser’s demo data only.</p></div><span class="local-tag">LOCAL DATA</span></div>
+      <div class="metrics-grid">
+        <div class="card pad-md metric"><p class="mono metric-num" id="m-total">0</p><p class="tiny muted" data-t="total_joined">Total queue entries</p></div>
+        <div class="card pad-md metric"><p class="mono metric-num amber" id="m-queued">0</p><p class="tiny muted" data-t="currently_queued">Currently waiting</p></div>
+        <div class="card pad-md metric"><p class="mono metric-num" id="m-filed">0</p><p class="tiny muted" data-t="returns_filed">Demo records saved</p></div>
+        <div class="card pad-md metric"><p class="mono metric-num" id="m-resolved">0/0</p><p class="tiny muted" data-t="grievances_resolved">Sample grievances resolved</p></div>
+      </div>
+
+      <div class="card pad-lg mt-4">
+        <p class="eyebrow" data-t="queue_depth">Queue depth over time (live)</p>
+        <canvas id="queue-chart" height="220" role="img" aria-label="Live line chart of citizens queued over time"></canvas>
+      </div>
+
+      <div class="card pad-lg mt-4">
+        <p class="eyebrow">Local vs. global traffic split</p>
+        <canvas id="scope-chart" height="140" role="img" aria-label="Bar chart comparing India and NRI/global filings"></canvas>
+      </div>
+    </section>
+
+    <!-- ORGANIZATIONS -->
+    <section id="panel-orgs" class="panel" role="tabpanel" aria-labelledby="tab-orgs" hidden>
+      <div id="org-signed-out">
+        <form id="org-form" class="card pad-lg max-w-md flex-col gap-4">
+          <p class="section-title" data-t="org_signin">Open an organization workspace</p>
+          <div class="field">
+            <label for="org-name" data-t="org_name">Organization name</label>
+            <input id="org-name" type="text" minlength="2" maxlength="80" required placeholder="e.g. Community Help Desk">
+          </div>
+          <div class="field">
+            <label for="org-type" data-t="org_type">Organization type</label>
+            <select id="org-type"></select>
+          </div>
+          <button type="submit" class="btn btn-primary w-fit">Open workspace <span aria-hidden="true">→</span></button>
+          <p class="tiny muted">Workspace profiles are local demo labels, not authenticated accounts. Use fictional citizen data only.</p>
+        </form>
+      </div>
+
+      <div id="org-signed-in" hidden>
+        <div class="row-between mb-4">
+          <div>
+            <p class="section-title" id="org-welcome"></p>
+            <p class="tiny muted" id="org-type-label"></p>
+          </div>
+          <button id="org-signout-btn" class="btn btn-ghost">Close workspace</button>
+        </div>
+
+        <div class="metrics-grid mb-4">
+          <div class="card pad-md metric"><p class="mono metric-num" id="org-m-filed">0</p><p class="tiny muted">Demo records saved</p></div>
+          <div class="card pad-md metric"><p class="mono metric-num">Local</p><p class="tiny muted">Workspace storage</p></div>
+        </div>
+
+        <form id="org-bulk-form" class="card pad-lg flex-col gap-4 max-w-md">
+          <p class="section-title-sm" data-t="bulk_file">Save a demo record for a citizen</p>
+          <div class="field"><label for="ob-name">Citizen name</label><input id="ob-name" type="text" minlength="2" maxlength="80" required></div>
+          <div class="field"><label for="ob-pan">PAN (fictional only)</label><input id="ob-pan" type="text" placeholder="ABCDE1234F" pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]" minlength="10" maxlength="10" autocapitalize="characters" required></div>
+          <div class="field"><label for="ob-income">Gross annual income (₹)</label><input id="ob-income" type="number" min="0" max="100000000000" step="1" required></div>
+          <button type="submit" class="btn btn-primary w-fit">Save demo record for citizen</button>
+        </form>
+
+        <div id="org-filed-list" class="flex-col gap-2 mt-4"></div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section id="panel-notify" class="panel" role="tabpanel" aria-labelledby="tab-notify" hidden>
+      <div class="card pad-lg mb-4 flex-row gap-3 items-center row-between">
+        <div>
+          <p class="section-title-sm" data-t="enable_notifications">Enable notifications</p>
+          <p class="tiny muted">Browser notifications can appear while this site is open and permission is granted. This prototype does not use a remote push server.</p>
+        </div>
+        <button id="notif-enable-btn" class="btn btn-primary" data-t="enable_notifications">Enable notifications</button>
+      </div>
+      <div id="notif-list" class="flex-col gap-2" aria-live="polite"></div>
+
+      <section class="card pad-lg data-tools" aria-labelledby="data-tools-title">
+        <div><p class="section-title-sm" id="data-tools-title">Your demo data</p><p class="form-intro">Back up or clear the records stored in this browser. Backup files can contain personal information — keep them private.</p></div>
+        <div class="btn-row data-actions"><button id="data-export-btn" class="btn btn-outline" type="button">↓ Export backup</button><label for="data-import-file" class="btn btn-outline file-button">↑ Import backup</label><input id="data-import-file" type="file" accept="application/json,.json" hidden><button id="clear-data-btn" class="btn btn-danger" type="button">Clear local demo data</button></div>
+        <p id="data-tools-status" class="field-help" role="status">Your records stay in this browser profile unless you export them.</p>
+      </section>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p data-t="footer_note">Sahay is an independent portfolio prototype. It is not affiliated with any government body and does not submit real applications.</p>
+    <p class="mono">Made with HTML · CSS · JavaScript · local-first</p>
+  </div>
+</footer>
+
+<div id="toast-region" aria-live="assertive" class="toast-region"></div>
+
+<script src="js/store.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/queue.js"></script>
+<script src="js/filing.js"></script>
+<script src="js/grievance.js"></script>
+<script src="js/notify.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/orgs.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
